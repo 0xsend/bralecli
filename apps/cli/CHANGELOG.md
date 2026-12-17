@@ -1,5 +1,14 @@
 # bralecli
 
+## 0.4.0
+
+### Minor Changes
+
+- Refresh the generated CLI for the Brale OpenAPI contract fetched on 2026-12-17
+  (SHA-256: `cdd98925159cc8ad881aa3340583c0d01a1aa23d644b5e2e195146c7b28bdc9b`).
+- Propose a conservative pre-1.0 minor release because upstream contract changes may be breaking.
+  Maintainers review the contract diff and may adjust this version and release note before merging.
+
 ## 0.3.0
 
 ### Minor Changes
