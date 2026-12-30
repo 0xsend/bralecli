@@ -134,8 +134,12 @@ describe('repository automation trust boundaries', () => {
     ])
   })
 
-  it('CI runs on pull requests and manual dispatch', () => {
-    expect(Object.keys(workflow('ci').on).toSorted()).toEqual(['pull_request', 'workflow_dispatch'])
+  it('CI accepts only push, pull request, and manual triggers', () => {
+    expect(Object.keys(workflow('ci').on).toSorted()).toEqual([
+      'pull_request',
+      'push',
+      'workflow_dispatch',
+    ])
   })
 
   it('CI runs all seven required checks through the isolated runner', () => {
