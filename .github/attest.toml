@@ -1,0 +1,28 @@
+# gh ci-attest run needs Node 24.20.0 and Docker.
+# Use a clean checkout of the PR head. Hosted publication stays separate.
+rebase_sensitive = [".github/attest.toml", ".github/workflows/**"]
+
+[[check]]
+name = "Isolated CI checks"
+timeout_minutes = 60
+run = '''
+set -euo pipefail
+work=$(mktemp -d)
+cleanup() {
+  chmod -R u+w "$work" 2>/dev/null || true
+  rm -rf -- "$work"
+}
+trap cleanup EXIT
+mkdir "$work/home" "$work/tmp"
+sha=$(git rev-parse HEAD)
+git clone --quiet --no-local --no-checkout . "$work/source"
+git -C "$work/source" checkout --quiet --detach "$sha"
+cd "$work/source"
+env -i PATH="$PATH" HOME="$work/home" TMPDIR="$work/tmp" CI=true \
+  ${DOCKER_HOST:+"DOCKER_HOST=$DOCKER_HOST"} \
+  bash --noprofile --norc -euo pipefail <<'CHECK'
+node --test scripts/ci-sandbox.test.mjs
+node scripts/ci-sandbox.mjs compatibility
+node scripts/ci-sandbox.mjs actions:check
+CHECK
+'''
